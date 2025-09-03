@@ -1,0 +1,19 @@
+# Virtual env
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Local DB
+tracker.db
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+

@@ -1,8 +1,0 @@
-Metadata-Version: 2.4
-Name: tracker
-Version: 0.1.0
-Summary: A simple experiment tracker with SQLite, SQLAlchemy, and Alembic
-Requires-Python: >=3.10
-Requires-Dist: SQLAlchemy>=2.0.0
-Requires-Dist: alembic>=1.12.0
-Provides-Extra: dev
