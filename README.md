@@ -79,3 +79,7 @@ Notes
 - SQLite is configured with WAL mode and foreign keys enabled to better support concurrency.
 - All writes happen inside SQLAlchemy transactional contexts (`session.begin()`).
 - The database URL can be overridden via `TRACKER_DB_URL` environment variable.
+
+Maintainer Notes
+
+- For a deeper overview of the repo structure, design choices, conventions, and extension guidance, see `docs/PROJECT_CONTEXT.md`.
