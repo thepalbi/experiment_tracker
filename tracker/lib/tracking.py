@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from contextlib import AbstractContextManager
-from datetime import datetime
+import datetime
 from typing import Optional, Dict, Any
 
 from sqlalchemy import select, update
@@ -30,7 +30,7 @@ class Tracker(AbstractContextManager):
                 self._session.add(exp)
                 self._session.flush()
             else:
-                exp.updated_date = datetime.utcnow()
+                exp.updated_date = datetime.datetime.now(datetime.UTC)
 
             run = Run(
                 experiment_id=exp.id,
@@ -81,7 +81,7 @@ class Tracker(AbstractContextManager):
         try:
             if self._session is not None and self._run is not None:
                 with self._session.begin():
-                    self._run.finished_date = datetime.utcnow()
+                    self._run.finished_date = datetime.datetime.now(datetime.UTC)
                     self._session.add(self._run)
         finally:
             if self._session is not None:
@@ -95,4 +95,3 @@ class Tracker(AbstractContextManager):
 
 def track(experiment_name: str, run_name: str) -> Tracker:
     return Tracker(experiment_name, run_name)
-
